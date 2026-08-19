@@ -1,0 +1,61 @@
+# =========================
+# Python / Django
+# =========================
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django database
+db.sqlite3
+*.sqlite3
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+
+# =========================
+# Node / React / Vite
+# =========================
+
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Vite
+.vite/
+
+
+# =========================
+# IDE / Editor
+# =========================
+
+.vscode/
+!.vscode/extensions.json
+.idea/
+
+
+# =========================
+# OS
+# =========================
+
+.DS_Store
+Thumbs.db
+
+
+# =========================
+# Vercel
+# =========================
+
+.vercel/
