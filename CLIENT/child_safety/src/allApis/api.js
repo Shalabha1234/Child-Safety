@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://127.0.0.1:8000";
+const BASE_URL = "https://child-safety-us4x.onrender.com";
 
 const api = axios.create({
   baseURL: BASE_URL,
