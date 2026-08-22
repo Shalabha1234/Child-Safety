@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Key, ShieldCheck, ArrowLeft, Lock, CheckCircle2, Loader2, Eye, EyeOff } from "lucide-react";
 import { requestChangePasswordOTP, confirmChangePassword } from "../allApis/api";
+import { toast } from "react-hot-toast";
 
 function ChangePasswordFlow() {
   const navigate = useNavigate();
@@ -47,7 +48,7 @@ function ChangePasswordFlow() {
       await requestChangePasswordOTP({ old_password: formData.old_password });
       setStep(2);
     } catch (err) {
-      alert(err.response?.data?.error || "Current password verification failed.");
+      toast.error(err.response?.data?.error || "Current password verification failed.");
     } finally {
       setLoading(false);
     }
@@ -57,8 +58,8 @@ function ChangePasswordFlow() {
     e.preventDefault();
     const combinedOtp = otpBoxes.join("");
     
-    if (combinedOtp.length < 6) return alert("Please enter the full 6-digit OTP");
-    if (formData.new_password !== formData.confirm_password) return alert("Passwords do not match!");
+    if (combinedOtp.length < 6) return toast.error("Please enter the full 6-digit OTP");
+    if (formData.new_password !== formData.confirm_password) return toast.error("Passwords do not match!");
 
     setLoading(true);
     try {
@@ -70,7 +71,11 @@ function ChangePasswordFlow() {
       setStep(3);
     } catch (err) {
       const errorData = err.response?.data;
-      alert(errorData?.error || errorData?.non_field_errors?.[0] || "Invalid OTP or validation failed.");
+      toast.error(
+  errorData?.error ||
+  errorData?.non_field_errors?.[0] ||
+  "Invalid OTP or validation failed."
+);
     } finally {
       setLoading(false);
     }

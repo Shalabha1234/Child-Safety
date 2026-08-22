@@ -3,6 +3,7 @@ import { Lock, User, ShieldCheck, Loader2, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { loginUser } from "../allApis/api";
+import { toast } from "react-hot-toast";
 
 function LoginPage() {
   const [formData, setFormData] = useState({ username: "", password: "" });
@@ -32,7 +33,7 @@ function LoginPage() {
       }
     } catch (err) {
       const errorMsg = err.response?.data?.non_field_errors?.[0] || "Invalid credentials.";
-      alert(errorMsg);
+      toast.error(errorMsg);
     } finally {
       setLoading(false);
     }

@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import { Mail, ArrowLeft, Loader2, ChevronRight, Lock, KeyRound, CheckCircle2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { requestOTP, resetPassword } from "../allApis/api";
+import { toast } from "react-hot-toast";
 
 function ForgotPasswordFlow() {
   const navigate = useNavigate();
@@ -60,10 +61,10 @@ function ForgotPasswordFlow() {
     setLoading(true);
     try {
       const res = await requestOTP({ email: formData.email });
-      alert(res.data.message || "OTP sent to email");
+     toast.success(res.data.message || "OTP sent to email");
       setStep("reset");
     } catch (err) {
-      alert(err.response?.data?.error || "User with this email not found.");
+     toast.error(err.response?.data?.error || "User with this email not found.");
     } finally {
       setLoading(false);
     }
@@ -80,11 +81,15 @@ function ForgotPasswordFlow() {
       };
 
       const res = await resetPassword(payload);
-      alert(res.data.message || "Password reset successful!");
+      toast.success(res.data.message || "Password reset successful!");
       navigate("/");
     } catch (err) {
       const errorData = err.response?.data;
-      alert(errorData?.error || errorData?.non_field_errors?.[0] || "Invalid OTP.");
+      toast.error(
+  errorData?.error ||
+  errorData?.non_field_errors?.[0] ||
+  "Invalid OTP."
+);
     } finally {
       setLoading(false);
     }

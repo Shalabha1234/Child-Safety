@@ -12,6 +12,9 @@ db.sqlite3
 .env
 .env.*
 
+# Django collected static files
+staticfiles/
+
 # IDE files
 .vscode/
 .idea/
