@@ -223,16 +223,11 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # ============================================================
 
 CORS_ALLOWED_ORIGINS = [
-    origin.strip()
-    for origin in os.getenv(
-        "CORS_ALLOWED_ORIGINS",
-        "http://localhost:5173,"
-        "http://localhost:8080,"
-        "http://127.0.0.1:9000"
-    ).split(",")
-    if origin.strip()
+    "https://child-safety-esyf.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:8080",
+    "http://127.0.0.1:9000",
 ]
-
 
 CORS_ALLOW_METHODS = (
     "DELETE",
@@ -242,6 +237,9 @@ CORS_ALLOW_METHODS = (
     "POST",
     "PUT",
 )
+CSRF_TRUSTED_ORIGINS = [
+    "https://child-safety-esyf.vercel.app",
+]
 
 
 # ============================================================
