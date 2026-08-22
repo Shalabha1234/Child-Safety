@@ -3,7 +3,11 @@ import requests
 import time
 
 # Django backend endpoint
-API_URL = "http://127.0.0.1:8000/live-data/"
+# Local:
+# API_URL = "http://127.0.0.1:8000/live-data/"
+
+# Deployed:
+API_URL = "https://child-safety-us4x.onrender.com/live-data/"
 
 # IMPORTANT:
 # Change this to the Hardware ID you created in Django Admin.
@@ -29,9 +33,9 @@ def send_data(latitude, longitude, temperature, emergency="safe"):
         print("Response:", response.text)
 
     except requests.exceptions.ConnectionError:
-        print("\n❌ Could not connect to Django server.")
-        print("Make sure Django is running on http://127.0.0.1:8000/")
-
+        print("\n❌ Could not connect to the Django backend.")
+        print("Make sure the deployed backend is available at:")
+        print("https://child-safety-us4x.onrender.com/")
 
 def main():
     print("===================================")
