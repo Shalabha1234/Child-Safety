@@ -1,5 +1,4 @@
 from django.conf import settings
-from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404
 
 from rest_framework import authentication, permissions, status
@@ -10,6 +9,7 @@ from rest_framework.response import Response
 from .models import *
 from .serializers import *
 from .utils import generate_otp, calculate_distance
+from .email_utils import send_email as send_email_via_resend
 
 
 # ============================================================
@@ -21,6 +21,10 @@ def send_email_safely(subject, message, recipient):
     Sends an email without allowing email-server problems
     to crash the API request.
 
+    Uses Resend's HTTP API instead of raw SMTP because Render's
+    free tier blocks outbound traffic on SMTP ports (25/465/587),
+    which is what was causing every OTP email to fail with a 503.
+
     Returns:
         True  -> email was sent successfully
         False -> email could not be sent
@@ -31,24 +35,15 @@ def send_email_safely(subject, message, recipient):
             print("EMAIL ERROR: No recipient email provided.")
             return False
 
-        if not settings.EMAIL_HOST_USER:
-            print("EMAIL ERROR: EMAIL_HOST_USER is not configured.")
-            return False
-
-        if not settings.EMAIL_HOST_PASSWORD:
-            print("EMAIL ERROR: EMAIL_HOST_PASSWORD is not configured.")
-            return False
-
-        send_mail(
+        sent = send_email_via_resend(
+            to_email=recipient,
             subject=subject,
             message=message,
-            from_email=settings.EMAIL_HOST_USER,
-            recipient_list=[recipient],
-            fail_silently=False,
         )
 
-        print(f"EMAIL SUCCESS: Email sent to {recipient}")
-        return True
+        if sent:
+            print(f"EMAIL SUCCESS: Email sent to {recipient}")
+        return sent
 
     except Exception as e:
         print(f"EMAIL ERROR: Could not send email to {recipient}")
